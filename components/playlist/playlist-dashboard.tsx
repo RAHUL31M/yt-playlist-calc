@@ -106,7 +106,11 @@ export function PlaylistDashboard({
         onSelectIndex={setSelectedIndex}
       />
 
-      <StatCards stats={result.stats} />
+      <StatCards
+  stats={result.stats}
+  remaining={result.remaining}
+  completedVideos={selectedIndex}
+/>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <SpeedTable title="Remaining, by playback speed" breakdown={result.remaining.speedBreakdown} />
