@@ -75,7 +75,7 @@ export function HeroDurationDisplay({ totalSeconds }: { totalSeconds: number }) 
 
   return (
     <div>
-      <p className="mb-1 text-sm font-medium text-muted-foreground">Total playlist duration</p>
+      <p className="mb-1 text-sm font-medium text-muted-foreground">Remaining watch time</p>
       <div className="flex items-baseline gap-2 font-mono text-5xl font-bold tabular-nums sm:text-6xl">
         <AnimatedCounter value={hours} />
         <span className="text-2xl text-muted-foreground sm:text-3xl">h</span>
