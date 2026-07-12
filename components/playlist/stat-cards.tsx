@@ -1,40 +1,53 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AnimatedCounter } from "./animated-counter";
 import { formatDurationLong, formatTimestamp } from "@/lib/duration";
-import type { PlaylistStats } from "@/types/playlist";
+import type {
+  PlaylistStats,
+  RemainingFromSelection,
+} from "@/types/playlist";
 import { Clock, Film, Gauge, TriangleAlert } from "lucide-react";
 
 interface StatCardsProps {
   stats: PlaylistStats;
+  remaining: RemainingFromSelection;
+  completedVideos: number;
 }
 
-export function StatCards({ stats }: StatCardsProps) {
+export function StatCards({
+  stats,
+  remaining,
+  completedVideos,
+}: StatCardsProps)  {
   const items = [
-    {
-      label: "Total watch time",
-      icon: Clock,
-      value: formatDurationLong(stats.totalDurationExcludingUnavailableSeconds),
-      sub: `${stats.availableVideos} playable videos`,
-    },
-    {
-      label: "Average length",
-      icon: Gauge,
-      value: formatTimestamp(stats.averageDurationSeconds),
-      sub: "per video",
-    },
-    {
-      label: "Longest video",
-      icon: Film,
-      value: stats.longestVideo ? formatTimestamp(stats.longestVideo.durationSeconds) : "—",
-      sub: stats.longestVideo?.title ?? "N/A",
-    },
-    {
-      label: "Unavailable",
-      icon: TriangleAlert,
-      value: String(stats.unavailableVideos),
-      sub: "private / deleted videos excluded",
-    },
-  ];
+  {
+    label: "Watched",
+    icon: Clock,
+    value: `${completedVideos}/${stats.totalVideos}`,
+    sub: `${Math.round(
+      (completedVideos / Math.max(stats.totalVideos, 1)) * 100
+    )}% completed`,
+  },
+  {
+    label: "Remaining",
+    icon: Gauge,
+    value: formatDurationLong(remaining.remainingSeconds),
+    sub: `${remaining.remainingVideoCount} videos left`,
+  },
+  {
+    label: "Longest video",
+    icon: Film,
+    value: stats.longestVideo
+      ? formatTimestamp(stats.longestVideo.durationSeconds!)
+      : "—",
+    sub: stats.longestVideo?.title ?? "N/A",
+  },
+  {
+    label: "Unavailable",
+    icon: TriangleAlert,
+    value: String(stats.unavailableVideos),
+    sub: "private / deleted",
+  },
+];
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
