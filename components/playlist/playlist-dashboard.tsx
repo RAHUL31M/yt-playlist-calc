@@ -90,7 +90,8 @@ export function PlaylistDashboard({
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <HeroDurationDisplay
-  totalSeconds={result.remaining.remainingSeconds}/>
+  totalSeconds={result.remaining.remainingSeconds}
+/>
         <ExportActions
           playlist={playlist}
           result={result}
