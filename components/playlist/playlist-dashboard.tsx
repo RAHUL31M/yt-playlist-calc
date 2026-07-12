@@ -106,10 +106,10 @@ export function PlaylistDashboard({
         onSelectIndex={setSelectedIndex}
       />
 
-      <StatCards
+<StatCards
   stats={result.stats}
   remaining={result.remaining}
-  completedVideos={selectedIndex}
+  completedVideos={selectedIndex + 1}
 />
 
       <div className="grid gap-4 lg:grid-cols-3">
